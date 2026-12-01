@@ -21,7 +21,8 @@ get_template_part(
         'title' => 'Our Services',
         'eyebrow' => 'Your local hair experts',
         'posts_per_page' => -1,
-        'section_bg_color' => 'bg-secondary'
+        'section_bg_color' => 'bg-secondary', 
+        'exclude_category' => 'spa',
     )
 );
 
@@ -473,11 +474,11 @@ get_template_part(
 <?php
 
 get_template_part('template-parts/components/comp-cta', null, array(
-    'eyebrow' => 'Hair Focus Salon',
-    'title' => 'Make a Little Time For You.',
-    'text' => 'Expert care, a fresh look a moment of a calm. We look forward to welcome you.',
-    'button_link' => '#',
-    'button_text' => 'Book Now',
+    'eyebrow' => 'DISCOVER MORE AT HAIR FOCUS',
+    'title' => 'Your Self-Care Journey Doesn’t End Here.',
+    'text' => 'Discover our signature Japanese Head Spa treatments — a soothing combination of scalp care, deep relaxation and rejuvenation.',
+    'button_link' => home_url('/japanese-head-spa/'),
+    'button_text' => 'Explore Japanese Head Spa',
 ));
 ?>
 

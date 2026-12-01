@@ -16,7 +16,7 @@ get_header();
             <p class="home-hero__description">Fearless. Fabulous. Fresh. Hair, beauty and moments of calm in Clayton and
                 Cranbourne West.</p>
             <div class="home-hero__buttons-wrapper">
-                <a class="btn btn-primary" href="<?php echo esc_url(home_url('/contact')); ?>">
+                <a class="btn btn-primary"  href="https://www.fresha.com/book-now/hair-focus-salon-gqjlsyzm/all-offer?share=true&pId=2579928" target="_blank">
                     Book an appointment
                     <img src="<?php echo get_template_directory_uri(); ?>/assets/images/icons/arrow-white.svg"
                         alt="Arrow White">
@@ -30,17 +30,17 @@ get_header();
 
             <!-- Slide 1 -->
             <div class="home-hero__slide">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home-banner.png" alt="Hero Banner">
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home-hero/hero-1.png" alt="Hero Banner">
             </div>
 
             <!-- Slide 2 -->
             <div class="home-hero__slide">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home-hero-2.png" alt="Hero Banner">
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home-hero/hero-2.png" alt="Hero Banner">
             </div>
 
             <!-- Slide 3 -->
             <div class="home-hero__slide">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home-banner.png" alt="Hero Banner">
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home-hero/hero-3.png" alt="Hero Banner">
             </div>
 
 
@@ -83,24 +83,24 @@ get_template_part(
         </div>
         <div class="col-2">
             <div class="card branch-card">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home-banner.png" alt="Hero Banner">
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/branches/clayton.webp" alt="Hero Banner">
                 <div class="branch-card__content">
                     <h4>Clayton</h4>
-                    <p>1402–1404 Dandenong Rd</p>
-                    <a href="#" class="btn-cta">
-                        View Salon
+                    <p>1462 North Rd,<br> Clayton VIC 3168</p>
+                    <a href="https://www.fresha.com/book-now/hair-focus-salon-gqjlsyzm/all-offer?share=true&pId=2579928" target="_blank" class="btn-cta">
+                        Book Now
                         <span>→</span>
                     </a>
                 </div>
 
             </div>
             <div class="card branch-card">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home-banner.png" alt="Hero Banner">
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/branches/cranbourne-west.webp" alt="Hero Banner">
                 <div class="branch-card__content">
-                    <h4>Clayton</h4>
-                    <p>1402–1404 Dandenong Rd</p>
-                    <a href="#" class="btn-cta">
-                        View Salon
+                    <h4>Cranbourne West</h4>
+                    <p>4 Glasson Wy,<br> Cranbourne West VIC 3799</p>
+                    <a href="https://www.fresha.com/book-now/hair-focus-salon-gqjlsyzm/all-offer?share=true&pId=2579928" target="_blank" class="btn-cta">
+                        Book Now
                         <span>→</span>
                     </a>
                 </div>
@@ -115,11 +115,9 @@ get_template_part('template-parts/components/comp-cta', null, array(
     'eyebrow' => 'Hair Focus Salon',
     'title' => 'Make a Little Time For You.',
     'text' => 'Expert care, a fresh look a moment of a calm. We look forward to welcome you.',
-    'button_link' => '#',
+    'button_link' => 'https://www.fresha.com/book-now/hair-focus-salon-gqjlsyzm/all-offer?share=true&pId=2579928',
+    'button_target' => '_blank',
     'button_text' => 'Book Now',
 ));
-?>
 
-
-<?php
 get_footer();

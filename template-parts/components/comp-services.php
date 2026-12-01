@@ -10,6 +10,7 @@ $eyebrow = $args['eyebrow'];
 $posts_per_page = $args['posts_per_page'] ?? -1;
 $section_bg_color = $args['section_bg_color'] ?? 'bg-primary';
 $category = $args['category'] ?? null;
+$exclude_category = $args['exclude_category'] ?? null;
 $show_price = $args['show_price'] ?? false;
 $show_button = $args['show_button'] ?? false;
 
@@ -20,14 +21,25 @@ $query_args = array(
     'order' => 'ASC'
 );
 
-if (!empty($category)) {
-    $query_args['tax_query'] = array(
-        array(
+if (!empty($category) || !empty($exclude_category)) {
+    $query_args['tax_query'] = array();
+
+    if (!empty($category)) {
+        $query_args['tax_query'][] = array(
             'taxonomy' => 'service_category',
             'field' => 'slug',
             'terms' => $category
-        )
-    );
+        );
+    }
+
+    if (!empty($exclude_category)) {
+        $query_args['tax_query'][] = array(
+            'taxonomy' => 'service_category',
+            'field' => 'slug',
+            'terms' => $exclude_category,
+            'operator' => 'NOT IN'
+        );
+    }
 }
 
 $services_query = new WP_Query($query_args);

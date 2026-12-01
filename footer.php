@@ -27,8 +27,8 @@ if(!defined('ABSPATH')) {
                 <?php
                 wp_nav_menu(
                     array(
-                        'theme_location' => 'footer',
-                        'menu_id' => 'footer-menu',
+                        'theme_location' => 'primary',
+                        'menu_id' => 'primary-menu',
                     )
                 );
                 ?>
@@ -38,8 +38,7 @@ if(!defined('ABSPATH')) {
                 <ul>
                     <li><a href="#">Privacy Policy</a></li>
                     <li><a href="#">Terms of Service</a></li>
-                    <li><a href="#">Contact Us</a></li>
-                    <li><a href="#">Book an Appointment</a></li>
+                    <li><a href="https://www.fresha.com/book-now/hair-focus-salon-gqjlsyzm/all-offer?share=true&pId=2579928" target="_blank">Book an Appointment</a></li>
                 </ul>
             </div>
         </div>
@@ -47,11 +46,11 @@ if(!defined('ABSPATH')) {
             <p class="footer-social__title">Follow us</p>
             <p class="footer-social__description">Stay updated on salon news, styling inspiration and behind-the-scenes moments.</p>
             <div class="footer-social__icons-wrapper">
-                <a href="#" accesskey="">
+                <a href="https://www.instagram.com/hairfocus_salon/" target="_blank" accesskey="">
                     <img src="<?php echo get_template_directory_uri(); ?>/assets/images/icons/instagram.svg" alt="Instagram Icon">
                     Instagram
                 </a>
-                <a href="#" accesskey="">
+                <a href="https://www.facebook.com/hairfocushairdressers" target="_blank" accesskey="">
                     <img src="<?php echo get_template_directory_uri(); ?>/assets/images/icons/facebook.svg" alt="Facebook Icon">
                     Facebook
                 </a>
