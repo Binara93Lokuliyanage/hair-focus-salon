@@ -54,6 +54,7 @@
     text-transform: uppercase;
     font-size: var(--hf-font-size-xs);
     font-weight: 600;
+    margin-bottom: 0.5rem;
 }
 
 .footer-social {

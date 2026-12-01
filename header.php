@@ -41,7 +41,7 @@ if (!defined('ABSPATH')) {
 				);
 				?>
 			</nav>
-			<a class = "btn btn-primary" href="<?php echo esc_url(home_url('/contact')); ?>">
+			<a class = "btn btn-primary" href="https://www.fresha.com/book-now/hair-focus-salon-gqjlsyzm/all-offer?share=true&pId=2579928" target="_blank">
 				Book an appointment
 				<img src="<?php echo get_template_directory_uri(); ?>/assets/images/icons/arrow-white.svg" alt="Arrow White">
 			</a>
@@ -51,14 +51,14 @@ if (!defined('ABSPATH')) {
 				<div class="menu-toggle__bar"></div>
 			</div>
 		</div>
-		<!-- <div class="mobile-nav"> -->
+		<div class="mobile-nav">
 			<?php
-				// wp_nav_menu(
-				// 	array(
-				// 		'theme_location' => 'primary',
-				// 		'menu_id' => 'primary-menu',
-				// 	)
-				// );
+				wp_nav_menu(
+					array(
+						'theme_location' => 'primary',
+						'menu_id' => 'primary-menu',
+					)
+				);
 				?>
-		<!-- </div> -->
+		</div>
 	</header>

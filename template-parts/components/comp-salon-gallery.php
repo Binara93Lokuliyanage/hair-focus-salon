@@ -92,11 +92,14 @@ if ($gallery_query->have_posts()) :
                                         'type' => $video_type,
                                     )),
                                     'attributes' => array(
-                                        'preload' => false,
+                                        'preload' => 'metadata',
                                         'controls' => true,
+                                        'playsinline' => true,
                                     ),
                                 );
                                 ?>
+                                <?php // lightGallery 2 detects HTML5 video only when the slide src is empty. ?>
+                                data-src=""
                                 data-video="<?php echo esc_attr(wp_json_encode($video_data)); ?>"
                             <?php else : ?>
                                 data-src="<?php echo esc_url($video_url); ?>"

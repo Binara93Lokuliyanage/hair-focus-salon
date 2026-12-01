@@ -75,7 +75,7 @@
     display: flex;
     position: absolute;
     flex-direction: column;
-    top: 128px;
+    top: 5.2rem;
     z-index: 999;
     left: 0;
     width: 100%;
@@ -104,7 +104,7 @@
 
 .mobile-nav.active {
     opacity: 1;
-    height: calc(100vh - 128px);
+    height: calc(100vh - 5.2rem);
 }
 
 
