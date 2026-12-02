@@ -242,6 +242,24 @@ li {
   gap: 1.5rem;
 }
 
+.primary-content-wrapper {
+  margin-top: 2rem;
+  max-width: 800px;
+}
+
+.primary-content-wrapper h4 + p {
+  margin-top: 1rem;
+}
+
+.primary-content-wrapper p + p {
+  margin-top: 0.5rem;
+
+}
+
+.primary-content-wrapper p + h4 {
+  margin-top: 1.5rem;
+}
+
 .card {
   border-radius: 10px;
   border: 1px solid var(--hf-color-border);

@@ -36,8 +36,8 @@ if(!defined('ABSPATH')) {
             <div class="footer-nav-links">
                 <p>Support</p>
                 <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Policy</a></li>
+                    <li><a href="<?php echo esc_url(home_url('/terms-and-conditions/')); ?>">Terms and Conditions</a></li>
                     <li><a href="https://www.fresha.com/book-now/hair-focus-salon-gqjlsyzm/all-offer?share=true&pId=2579928" target="_blank">Book an Appointment</a></li>
                 </ul>
             </div>
