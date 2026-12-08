@@ -70,7 +70,7 @@
 .service-pricing__sub-items-wrapper {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.4s ease;
+    transition: grid-template-rows 1s ease;
 }
 
 .service-pricing__sub-items-wrapper.active {
@@ -118,4 +118,12 @@
         border-right: 0px;
     }
 
+}
+
+@media (max-width: 512px) {
+.services-pricing__item-title {
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+    align-items: flex-start;
+}
 }

@@ -14,12 +14,17 @@
     border-radius: 0.5rem;
 }
 
-.salon-gallery__item img {
+.salon-gallery__item img,
+.salon-gallery__preview {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.4s ease;
+}
+
+.salon-gallery__preview {
+    pointer-events: none;
 }
 
 .salon-gallery__item:nth-child(7n + 1) {

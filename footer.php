@@ -63,5 +63,6 @@ if(!defined('ABSPATH')) {
     </div>
 
 </footer>
+<?php get_template_part('template-parts/components/comp-announcement-popup'); ?>
 <?php wp_footer(); ?>
 </body>

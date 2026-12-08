@@ -15,7 +15,7 @@ get_template_part('template-parts/components/comp-page-hero', null, array(
 
 ?>
 
-<section class="section-padding-top section-padding-bottom bg-secondary">
+<section class="section-padding-top section-padding-bottom bg-secondary reveal-section">
     <div class="container contact-form">
         <div class="contact-form__content-wrapper">
             <div class="page-hero">

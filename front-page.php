@@ -75,7 +75,7 @@ get_template_part(
 ?>
 
 
-<section class="section-padding-top section-padding-bottom bg-secondary" id="home-services">
+<section class="section-padding-top section-padding-bottom bg-secondary reveal-section" id="home-services">
     <div class="container">
         <div class="title-wrapper">
             <p class="eyebrow">Your local hair experts</p>

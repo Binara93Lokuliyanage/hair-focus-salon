@@ -31,12 +31,12 @@ get_template_part(
 
 ?>
 
-<section class="section-padding-top section-padding-bottom bg-secondary">
+<section class="section-padding-top section-padding-bottom bg-secondary reveal-section">
     <div class="container faq-container">
         <div class="col-2">
             <div class="faq-video">
                 <video autoplay muted loop playsinline>
-                    <source src="<?php echo get_template_directory_uri(); ?>/assets/video/japanese-head-spa.mp4"
+                    <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/japanese-head-spa/head-spa.mp4"
                         type="video/mp4">
                 </video>
             </div>

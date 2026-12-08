@@ -28,7 +28,7 @@ get_template_part(
 
 ?>
 
-<section class="section-padding-top section-padding-bottom bg-primary">
+<section class="section-padding-top section-padding-bottom bg-primary reveal-section">
     <div class="container services-pricing">
         <div class="title-wrapper">
             <p class="eyebrow">Service pricing</p>

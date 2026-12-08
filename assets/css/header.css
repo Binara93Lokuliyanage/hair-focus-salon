@@ -3,6 +3,9 @@
     border-bottom: 1px solid var(--hf-color-border);
     padding-top: 1rem;
     padding-bottom: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .header-section .container{
@@ -72,11 +75,11 @@
 }
 
 .mobile-nav {
-    display: flex;
+    display: none;
     position: absolute;
     flex-direction: column;
     top: 5.2rem;
-    z-index: 999;
+    z-index: -1;
     left: 0;
     width: 100%;
     background-color: var(--hf-color-background);
@@ -102,9 +105,14 @@
 
 }
 
+.mobile-nav.display {
+    display: flex;
+}
+
 .mobile-nav.active {
     opacity: 1;
     height: calc(100vh - 5.2rem);
+    z-index: 999;
 }
 
 

@@ -9,7 +9,7 @@ $args = wp_parse_args($args, array(
 ));
 ?>
 
-<section class = "section-padding-top section-padding-bottom bg-dark border-bottom-dark">
+<section class = "section-padding-top section-padding-bottom bg-dark border-bottom-dark reveal-section">
     <div class = "container comp-cta">
         <p class = "eyebrow"><?php echo esc_html( $args['eyebrow'] ); ?></p>
         <h2><?php echo esc_html( $args['title'] ); ?></h2>

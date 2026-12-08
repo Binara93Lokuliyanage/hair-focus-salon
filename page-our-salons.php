@@ -18,7 +18,7 @@ get_template_part('template-parts/components/comp-page-hero', null, array(
 
 ?>
 
-<section class="section-padding-bottom bg-primary">
+<section class="section-padding-bottom bg-primary reveal-section">
     <div class="container col-2">
         <div class="card branch-card">
             <img src="<?php echo get_template_directory_uri(); ?>/assets/images/branches/clayton.webp"

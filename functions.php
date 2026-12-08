@@ -76,6 +76,67 @@ function hairfocus_enqueue_assets() {
 }
 add_action('wp_enqueue_scripts', 'hairfocus_enqueue_assets');
 
+/**
+ * Homepage announcement settings.
+ */
+function hairfocus_register_announcement_fields() {
+    if (!function_exists('acf_add_local_field_group')) {
+        return;
+    }
+
+    // Use an existing admin-managed group instead of registering duplicate inputs.
+    foreach (acf_get_field_groups() as $group) {
+        foreach (acf_get_fields($group) ?: array() as $field) {
+            if ($field['name'] === 'hf_announcement_enabled') {
+                return;
+            }
+        }
+    }
+
+    acf_add_local_field_group(array(
+        'key' => 'group_hf_announcement',
+        'title' => 'Homepage Announcement',
+        'fields' => array(
+            array(
+                'key' => 'field_hf_announcement_enabled',
+                'label' => 'Enable announcement',
+                'name' => 'hf_announcement_enabled',
+                'type' => 'true_false',
+                'ui' => 1,
+                'default_value' => 0,
+                'instructions' => 'Enable this and enter a title and message to display the popup on the homepage.',
+            ),
+            array(
+                'key' => 'field_hf_announcement_title',
+                'label' => 'Announcement title',
+                'name' => 'hf_announcement_title',
+                'type' => 'text',
+                'required' => 1,
+                'conditional_logic' => array(array(array('field' => 'field_hf_announcement_enabled', 'operator' => '==', 'value' => '1'))),
+            ),
+            array(
+                'key' => 'field_hf_announcement_message',
+                'label' => 'Announcement message',
+                'name' => 'hf_announcement_message',
+                'type' => 'textarea',
+                'new_lines' => '',
+                'required' => 1,
+                'conditional_logic' => array(array(array('field' => 'field_hf_announcement_enabled', 'operator' => '==', 'value' => '1'))),
+            ),
+            array(
+                'key' => 'field_hf_announcement_button',
+                'label' => 'Announcement button (optional)',
+                'name' => 'hf_announcement_button',
+                'type' => 'link',
+                'return_format' => 'array',
+                'conditional_logic' => array(array(array('field' => 'field_hf_announcement_enabled', 'operator' => '==', 'value' => '1'))),
+            ),
+        ),
+        'location' => array(array(array('param' => 'page_type', 'operator' => '==', 'value' => 'front_page'))),
+    ));
+}
+add_action('acf/init', 'hairfocus_register_announcement_fields');
+
 
 /**
  * 3. Services Custom Post Type

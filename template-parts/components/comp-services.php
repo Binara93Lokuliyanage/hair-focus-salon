@@ -47,7 +47,7 @@ $services_query = new WP_Query($query_args);
 ?>
 
 <section
-    class="<?php if (!empty($eyebrow) || !empty($title)): ?>section-padding-top <?php endif ?> section-padding-bottom <?php echo esc_html($section_bg_color); ?>"
+    class="<?php if (!empty($eyebrow) || !empty($title)): ?>section-padding-top <?php endif ?> section-padding-bottom <?php echo esc_html($section_bg_color); ?> reveal-section"
     id="home-services">
     <div class="container">
 
@@ -106,13 +106,17 @@ $services_query = new WP_Query($query_args);
 
                             <p><?php echo esc_html(get_the_excerpt()); ?></p>
 
-                            <div class="service-card__extra-data-wrapper">
+                            
+                        </div>
+                        
+                        <?php if (($show_price && (!empty(get_field('price')) || !empty(get_field('duration')))) || ($show_button && !empty(get_field('button_label')) && !empty(get_field('button_link')))): ?>
+                        <div class="service-card__extra-data-wrapper">
 
                                 <?php if ($show_price && (!empty(get_field('price')) || !empty(get_field('duration')))): ?>
                                     <div class="service-card__meta">
                                             <?php if (!empty(get_field('price'))): ?>
-                                            <span class="service-card__price">AU$ <?php echo esc_html(get_field('price')); ?></span>
-                                            <?php endif; ?> -
+                                            <span class="service-card__price">AU$ <?php echo esc_html(get_field('price')); ?></span> -
+                                            <?php endif; ?> 
                                         <?php if (!empty(get_field('duration'))): ?>
                                             <span class="service-card__duration"><?php echo esc_html(get_field('duration')); ?>
                                                 mins</span>
@@ -126,8 +130,8 @@ $services_query = new WP_Query($query_args);
                                     </a>
                                     <?php endif; ?>
                             </div>
+                        <?php endif; ?>
 
-                        </div>
 
                     </div>
 

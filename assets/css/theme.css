@@ -299,6 +299,24 @@ li {
     animation-name: owlFadeIn;
 }
 
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-section {
+  animation: fadeSlideUp linear both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
+
+
 @keyframes owlFadeOut {
     from { opacity: 1; }
     to { opacity: 0; }
@@ -347,9 +365,7 @@ li {
 
 @media (max-width: 540px) {
 
-  .container {
-      padding: 0 1rem;
-  }
+  
 
     .col-3 {
         grid-template-columns: 1fr;

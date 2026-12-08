@@ -1,10 +1,10 @@
 /*
-theme-name: Hair Focus Salon 2026
-author: Binara Lokuliyanage
-auther-uri: https://binaralokuliyanage.netlify.app/
-description: Hair Focus Salon 2026 is a modern and stylish WordPress theme designed for hair salons, beauty parlors, and spa businesses. It features a clean and elegant design, responsive layout, and customizable options to showcase your services, team, and portfolio.
-version: 1.0.0
-license: GNU General Public License v2 or later
+Theme Name: Hair Focus Salon 2026
+Author: Binara Lokuliyanage
+Author URI: https://binaralokuliyanage.netlify.app/
+Description: Hair Focus Salon 2026 is a modern and stylish WordPress theme designed for hair salons, beauty parlors, and spa businesses. It features a clean and elegant design, responsive layout, and customizable options to showcase your services, team, and portfolio.
+Version: 1.0.2
+License: GNU General Public License v2 or later
 */
 
 @import './assets/css/theme.css';
@@ -19,3 +19,4 @@ license: GNU General Public License v2 or later
 @import './assets/css/comp/page-hero.comp.css';
 @import './assets/css/comp/services.comp.css';
 @import './assets/css/comp/salon-gallery.comp.css';
+@import './assets/css/comp/announcement-popup.comp.css';

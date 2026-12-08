@@ -17,7 +17,7 @@ $gallery_query = new WP_Query(array(
 if ($gallery_query->have_posts()) :
 ?>
 
-<section class="section-padding-top section-padding-bottom bg-primary">
+<section class="section-padding-top section-padding-bottom bg-primary reveal-section">
 
     <div class="container">
 
@@ -109,7 +109,11 @@ if ($gallery_query->have_posts()) :
                             <?php endif; ?>
                         >
 
-                            <?php if ($poster_attachment_id) : ?>
+                            <?php if (strpos($video_type, 'video/') === 0) : ?>
+                                <video class="salon-gallery__preview" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"<?php if ($poster_url) : ?> poster="<?php echo esc_url($poster_url); ?>"<?php endif; ?>>
+                                    <source src="<?php echo esc_url($video_url); ?>" type="<?php echo esc_attr($video_type); ?>">
+                                </video>
+                            <?php elseif ($poster_attachment_id) : ?>
                                 <?php echo wp_get_attachment_image($poster_attachment_id, 'large'); ?>
                             <?php elseif ($poster_url) : ?>
                                 <img src="<?php echo esc_url($poster_url); ?>" alt="">

@@ -1,0 +1,122 @@
+.hf-announcement {
+    box-sizing: border-box;
+    width: min(32rem, calc(100% - 2rem));
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    margin: auto;
+    padding: 1rem;
+    border: 1px solid var(--hf-color-border);
+    border-radius: 0.875rem;
+    background: var(--hf-color-background);
+    color: var(--hf-color-body);
+    box-shadow: var(--hf-shadow-hover);
+    overscroll-behavior: contain;
+}
+
+.hf-announcement:not([open]) {
+    display: none;
+}
+
+.hf-announcement::backdrop {
+    background: rgb(0 0 0 / 50%);
+}
+
+.hf-announcement[open] {
+    animation: hf-announcement-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hf-announcement[open]::backdrop {
+    animation: hf-announcement-backdrop 320ms ease both;
+}
+
+.hf-announcement[open].is-closing {
+    animation: hf-announcement-exit 220ms ease-in both;
+}
+
+.hf-announcement[open].is-closing::backdrop {
+    animation: hf-announcement-backdrop 220ms ease-in reverse both;
+}
+
+@keyframes hf-announcement-enter {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes hf-announcement-exit {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+
+@keyframes hf-announcement-backdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hf-announcement[open],
+    .hf-announcement[open]::backdrop {
+        animation: none;
+    }
+}
+
+.hf-announcement__dismiss {
+    margin: 0rem 0rem 0.5rem 0;
+    text-align: right;
+        display: flex;
+    align-items: end;
+}
+
+.hf-announcement__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    padding: 0;
+    border: 1px solid var(--hf-color-border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--hf-color-navy);
+    font: inherit;
+    font-size: 1.75rem;
+    cursor: pointer;
+}
+
+.hf-announcement__close:hover {
+    background: var(--hf-color-background-secondary);
+}
+
+.hf-announcement :focus-visible {
+    outline: 2px solid var(--hf-color-burgundy);
+    outline-offset: 3px;
+}
+
+.hf-announcement h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.hf-announcement__message {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    margin-top: 0.5rem;
+}
+
+.hf-announcement__button {
+    margin-top: 1.5rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+html.hf-announcement-open {
+    overflow: hidden;
+}
+
+@media (max-width: 540px) {
+    .hf-announcement {
+        padding: 1.5rem;
+    }
+}

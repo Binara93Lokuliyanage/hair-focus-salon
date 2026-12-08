@@ -4,12 +4,24 @@ document.addEventListener('DOMContentLoaded', function () {
     const menuToggle = document.querySelector('.menu-toggle');
     const mobileNav = document.querySelector('.mobile-nav');
 
-    menuToggle.addEventListener('click', function () {
+
+    menuToggle.addEventListener('click', async function () {
         menuToggle.classList.toggle('active');
-        mobileNav.classList.toggle('active');
+        if (mobileNav.classList.contains('active')) {
+            mobileNav.classList.toggle('active');
+            setTimeout(() => {
+                mobileNav.classList.toggle('display');
+            }, 500);
+        } else {
+
+            mobileNav.classList.toggle('display');
+            setTimeout(() => {
+                mobileNav.classList.toggle('active');
+            }, 100);
+        }
     });
 
-   
+
 
 
 
@@ -58,7 +70,6 @@ faqItemsToggle.forEach(toggle => {
     toggle.addEventListener('click', function () {
 
         const subList = document.getElementById(this.id + '-content');
-        console.log(subList);
         if (!subList) return;
 
         // Check whether clicked item is already active
@@ -113,7 +124,69 @@ jQuery(function ($) {
 
 });
 
+; (() => {
+    const dialog = document.getElementById('hf-announcement');
 
+    if (!dialog || typeof dialog.showModal !== 'function') {
+        return;
+    }
 
+    let closeTimer;
 
+    const finishClose = () => {
+        window.clearTimeout(closeTimer);
+        dialog.close();
+    };
 
+    const requestClose = () => {
+        if (!dialog.open || dialog.classList.contains('is-closing')) return;
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            finishClose();
+            return;
+        }
+
+        dialog.classList.add('is-closing');
+        // Fallback in case an animation is interrupted or disabled.
+        closeTimer = window.setTimeout(finishClose, 260);
+    };
+
+    dialog.addEventListener('animationend', (event) => {
+        if (event.target === dialog && event.animationName === 'hf-announcement-exit') {
+            finishClose();
+        }
+    });
+
+    dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        requestClose();
+    });
+
+    dialog.querySelector('.hf-announcement__dismiss').addEventListener('submit', (event) => {
+        event.preventDefault();
+        requestClose();
+    });
+
+    dialog.addEventListener('close', () => {
+        window.clearTimeout(closeTimer);
+        dialog.classList.remove('is-closing');
+        document.documentElement.classList.remove('hf-announcement-open');
+    });
+
+    dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) {
+            requestClose();
+        }
+    });
+
+    window.setTimeout(() => {
+        if (dialog.isConnected && !dialog.open) {
+            dialog.showModal();
+            document.documentElement.classList.add('hf-announcement-open');
+        }
+    }, 700);
+})();
